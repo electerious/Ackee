@@ -117,3 +117,31 @@ test.serial('reject login with incorrect username or password', async (t) => {
 
   restore()
 })
+
+test.serial('reject login with malformed Unicode credentials', async (t) => {
+  const restore = mockedEnv({
+    ACKEE_USERNAME: '\u{FFFD}',
+    ACKEE_PASSWORD: '123456',
+  })
+
+  const { json } = await api(base, {
+    query: gql`
+      mutation createToken($input: CreateTokenInput!) {
+        createToken(input: $input) {
+          success
+        }
+      }
+    `,
+    variables: {
+      input: {
+        username: '\u{D800}',
+        password: '123456',
+      },
+    },
+  })
+
+  t.is(json.data, null)
+  t.is(json.errors[0].message, 'Username or password incorrect')
+
+  restore()
+})

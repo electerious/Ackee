@@ -8,7 +8,12 @@ import KnownError from '../utils/known-error.js'
 // Compare via fixed-length digests so the comparison runs in constant time
 // and inputs of different lengths can't make timingSafeEqual throw
 const safeEqual = (a, b) => {
-  const hash = (value) => crypto.createHash('sha256').update(String(value)).digest()
+  const hash = (value) =>
+    crypto
+      .createHash('sha256')
+      .update(Buffer.from(String(value), 'utf16le'))
+      .digest()
+
   return crypto.timingSafeEqual(hash(a), hash(b))
 }
 
