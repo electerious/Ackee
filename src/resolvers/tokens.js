@@ -1,7 +1,16 @@
+import crypto from 'node:crypto'
+
 import * as tokens from '../database/tokens.js'
 import config from '../utils/config.js'
 import { off as ignoreCookieOff, on as ignoreCookieOn } from '../utils/ignore-cookie.js'
 import KnownError from '../utils/known-error.js'
+
+// Compare via fixed-length digests so the comparison runs in constant time
+// and inputs of different lengths can't make timingSafeEqual throw
+const safeEqual = (a, b) => {
+  const hash = (value) => crypto.createHash('sha256').update(String(value)).digest()
+  return crypto.timingSafeEqual(hash(a), hash(b))
+}
 
 const response = (entry) => ({
   id: entry.id,
@@ -17,8 +26,10 @@ export default {
       if (config.username == null) throw new KnownError('Ackee username missing in environment')
       if (config.password == null) throw new KnownError('Ackee password missing in environment')
 
-      if (username !== config.username) throw new KnownError('Username or password incorrect')
-      if (password !== config.password) throw new KnownError('Username or password incorrect')
+      const usernameMatches = safeEqual(username, config.username)
+      const passwordMatches = safeEqual(password, config.password)
+
+      if (!usernameMatches || !passwordMatches) throw new KnownError('Username or password incorrect')
 
       const entry = await tokens.add()
 

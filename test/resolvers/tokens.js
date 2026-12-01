@@ -79,3 +79,41 @@ test.serial('clear login cookie after successful logout', async (t) => {
   t.true(headers.get('Set-Cookie').includes('ackee_ignore=0'))
   t.true(json.data.deleteToken.success)
 })
+
+test.serial('reject login with incorrect username or password', async (t) => {
+  const restore = mockedEnv({
+    ACKEE_USERNAME: 'admin',
+    ACKEE_PASSWORD: '123456',
+  })
+
+  const login = (username, password) =>
+    api(base, {
+      query: gql`
+        mutation createToken($input: CreateTokenInput!) {
+          createToken(input: $input) {
+            success
+          }
+        }
+      `,
+      variables: {
+        input: {
+          username,
+          password,
+        },
+      },
+    })
+
+  for (const [username, password] of [
+    ['admin', 'wrong'],
+    ['wrong', '123456'],
+    ['admin', '1234567'],
+    ['admin', ''],
+  ]) {
+    const { json } = await login(username, password)
+
+    t.is(json.data, null)
+    t.is(json.errors[0].message, 'Username or password incorrect')
+  }
+
+  restore()
+})
