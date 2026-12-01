@@ -1,8 +1,7 @@
-import humanNumber from 'human-number'
+const formatter = new Intl.NumberFormat('en-US', {
+  notation: 'compact',
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
 
-export default (number) => {
-  const formattedNumber = humanNumber(number, (innerNumber) => Number(innerNumber).toFixed(2))
-  const cleanNumber = formattedNumber.replace('.00', '')
-
-  return cleanNumber
-}
+export default (number) => formatter.format(number).replace('.00', '')
