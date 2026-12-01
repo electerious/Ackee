@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - Docker and Netlify deployments now use Node.js 26 LTS
+- Login credentials are now compared in constant time to mitigate timing attacks (thanks @ofri-peretz, #412)
 
 ## [3.7.1] - 2026-10-23
 
