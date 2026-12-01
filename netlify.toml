@@ -1,7 +1,7 @@
 [build]
   publish = "dist"
   command = "npm run build"
-  environment = { NODE_VERSION = "24", NODE_ENV = "production" }
+  environment = { NODE_VERSION = "26", NODE_ENV = "production" }
 
 [template.environment]
   ACKEE_MONGODB = "ACKEE_MONGODB"
