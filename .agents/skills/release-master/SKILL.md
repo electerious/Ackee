@@ -47,4 +47,5 @@ For a resumed publication after a successful Git push, confirm the remote tag po
    docker buildx build --platform linux/amd64,linux/arm64 -t "electerious/ackee:${version}" --push .
    ```
 
-2. [ ] After all three images publish, open `https://github.com/electerious/Ackee/releases/new?tag=v${version}` in the user's browser so they can create the GitHub release. Include the form link in the final report, along with the pushed tag, published Docker tags, and any `Rebuild` commit.
+2. [ ] After all three images publish, read the tagged changelog with `git show "refs/tags/v${version}:CHANGELOG.md"`. Extract the Markdown after the `## [<version>] - <YYYY-MM-DD>` heading up to the next level-two heading or end of file. Preserve subheadings, lists, and line breaks.
+3. [ ] Open `https://github.com/electerious/Ackee/releases/new` with `tag` and `title` both set to `v${version}` and `body` set to the extracted Markdown. Encode all three values with `URLSearchParams` or equivalent. The user publishes the release from the form. Include the form link in the final report, along with the pushed tag, published Docker tags, and any `Rebuild` commit. If the full URL fails to open, provide the form link with the tag and title plus the Markdown for pasting.
