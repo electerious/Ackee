@@ -19,6 +19,7 @@ The node server shows you the UI and receives the request from all of your sites
 - [With Railway](#with-railway)
 - [With Koyeb](#with-koyeb)
 - [With Zeabur](#with-zeabur)
+- [With Weeny Cloud](#with-weeny-cloud)
 
 ## With Docker Compose
 
@@ -343,3 +344,11 @@ You can use the [Zeabur](https://zeabur.com/) button for a one-click deployment 
 
 Upon clicking the button, you will be asked to set the `ACKEE_USERNAME` environment variables. Once you do that, everything should just work on its own.
 Zeabur will automatically provision the MongoDB database for you and also link it to your Ackee deployment!
+
+## With Weeny Cloud
+
+[Deploy Ackee on Weeny Cloud](https://weeny.cloud/deploy/ackee) starts Ackee with
+MongoDB on the same server and creates a private HTTPS route. Open that route and
+sign in with the generated dashboard password. The
+[setup guide](https://weeny.cloud/recipes/ackee) shows where to find the password
+and how to configure your site before enabling public tracking.
