@@ -55,7 +55,7 @@ export default (options = {}) => {
 
   return new ApolloServer({
     introspection: config.isDemoMode === true || config.isDevelopmentMode === true,
-    hideSchemaDetailsFromClientErrors: config.isDevelopmentMode === false,
+    validationOptions: { hideSuggestions: config.isDevelopmentMode === false },
     includeStacktraceInErrorResponses: config.isDevelopmentMode === true,
     allowBatchedHttpRequests: true,
     plugins: [

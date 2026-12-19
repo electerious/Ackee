@@ -30,7 +30,7 @@ const handleGraphError = (formattedError, error) => {
   // errors will only show up in the response and as a warning
   // in the console output.
 
-  const suitableError = error.originalError || error
+  const suitableError = error.cause ?? error
   const isKnownError = suitableError instanceof KnownError
 
   // Only log the full error stack when the error isn't a known response

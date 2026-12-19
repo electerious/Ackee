@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Updated dependencies within their existing version ranges, including Apollo Client, Apollo Server, and Mongoose
+- Updated dependencies, including major upgrades to Apollo Server 6, GraphQL.js 17, and Helmet 9
 
 ## [3.7.2] - 2026-12-02
 
