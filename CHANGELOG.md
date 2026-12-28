@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Updated dependencies, including a major upgrade to Prettier Config 6
+- Updated dependencies, including major upgrades to Prettier Config 6 and ESLint Config 7
 
 ### Security
 
