@@ -47,10 +47,18 @@
     "timeout": "20s",
     "verbose": true
   },
+  "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.2.3"
+    },
+    "nodemon": {
+      "minimatch": "^11.0.28"
+    }
+  },
   "dependencies": {
     "@apollo/server": "^6.0.1",
     "@as-integrations/express5": "^2.0.0",
-    "@graphql-tools/merge": "^10.0.10",
+    "@graphql-tools/merge": "^10.0.11",
     "ackee-tracker": "^5.1.3",
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
@@ -62,8 +70,8 @@
     "helmet": "^9.0.0",
     "is-url": "^1.2.4",
     "is-valid-domain": "^0.1.6",
-    "mongoose": "^9.13.6",
-    "node-schedule": "^2.1.2",
+    "mongoose": "^9.13.7",
+    "node-cron": "^4.6.2",
     "normalize-url": "^10.0.0",
     "request-ip": "^3.3.0",
     "sanitize-filename": "^1.6.5",
@@ -73,11 +81,11 @@
   "devDependencies": {
     "@apollo/client": "^4.3.12",
     "@electerious/eslint-config": "^6.0.1",
-    "@electerious/prettier-config": "^5.0.0",
-    "ava": "^8.6.0",
+    "@electerious/prettier-config": "^6.0.0",
+    "ava": "^8.6.1",
     "classnames": "^2.5.1",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "history": "^5.3.0",
     "human-number": "^3.0.1",
     "mocked-env": "^1.3.5",

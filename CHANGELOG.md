@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Updated dependencies, including a major upgrade to Prettier Config 6
+
+### Security
+
+- Replaced the daily salt scheduler to remove a vulnerable cron parser
+- Updated the archive and glob libraries used by the development tooling to resolve npm audit findings
+
 ## [3.7.3] - 2026-12-19
 
 ### Changed

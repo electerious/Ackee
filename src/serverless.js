@@ -35,9 +35,8 @@ const buildResponseHeaders = (corsHeaders) => {
 }
 
 /**
- * Handles incoming requests using the Web API (Request/Response).
- * Manages CORS, delegates GraphQL operations to Apollo Server, and returns a Web Response.
- * Used by both Vercel and Netlify serverless entry points.
+ * Handles incoming requests using the Web API (Request/Response). Manages CORS, delegates GraphQL operations to Apollo
+ * Server, and returns a Web Response. Used by both Vercel and Netlify serverless entry points.
  *
  * @param {Request} request - The incoming web request.
  * @returns {Promise<Response>} - The web response to send back.

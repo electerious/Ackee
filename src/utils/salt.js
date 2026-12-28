@@ -1,13 +1,14 @@
-import schedule from 'node-schedule'
+import { schedule } from 'node-cron'
 import crypto from 'node:crypto'
 
 const generate = () => crypto.randomBytes(16).toString('hex')
 let salt = generate()
 
-// Generate a new salt every day
-const rule = new schedule.RecurrenceRule()
-rule.hour = 0
+// Generate a new salt at local midnight.
+const task = schedule('0 0 * * *', () => {
+  salt = generate()
+})
 
-export const job = schedule.scheduleJob(rule, () => (salt = generate()))
+export const job = { cancel: () => task.destroy() }
 
 export default () => salt
