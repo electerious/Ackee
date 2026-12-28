@@ -10,8 +10,8 @@ export default (ms) => {
   const date = new Date(ms)
   const duration = date.toISOString().slice(11, 19)
 
-  const hasMinutes = duration.match(/^00:00:/) == null
-  const hasHours = duration.match(/^00:/) == null
+  const hasMinutes = !duration.startsWith('00:00:')
+  const hasHours = !duration.startsWith('00:')
 
   if (!hasMinutes)
     return {

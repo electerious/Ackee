@@ -6,11 +6,13 @@ import CurrentStatus from '../current-status.js'
 import Headline from '../headline.js'
 import Text from '../text.js'
 
+const thinSpace = '\u{2009}'
+
 const CardStatistics = (props) => {
   const { value, status } = props.hook(...props.hookArgs)
 
   // Use thin space as initial value to avoid that the label changes the height once rendered
-  const [statusLabel, setStatusLabel] = useState(' ')
+  const [statusLabel, setStatusLabel] = useState(thinSpace)
 
   return h(
     'div',

@@ -18,9 +18,7 @@ export default {
       const ids = await domainIds(domain)
 
       // Provide a static fallback id when there're no domains to create a recursive id from
-      if (ids.length === 0) return 'eaf55ae8-29b8-448f-b45c-85e17fbfc8ba'
-
-      return recursiveId(ids)
+      return ids.length === 0 ? 'eaf55ae8-29b8-448f-b45c-85e17fbfc8ba' : recursiveId(ids)
     }),
     views: pipe(requireAuth, async (domain, { type, interval, limit }, { dateDetails }) => {
       const ids = await domainIds(domain)

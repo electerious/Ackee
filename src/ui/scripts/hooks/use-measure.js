@@ -49,8 +49,7 @@ export default (targetRef, elementRef) => {
   const [measurement, setMeasurement] = useState()
 
   useRafLoop(() => {
-    if (targetRef.current == null) return
-    if (elementRef.current == null) return
+    if (targetRef.current == null || elementRef.current == null) return
 
     const nextMeasurement = getMeasurement(targetRef, elementRef)
     const needsStateUpdate = isEqual(measurement || {}, nextMeasurement) === false

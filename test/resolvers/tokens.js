@@ -119,8 +119,10 @@ test.serial('reject login with incorrect username or password', async (t) => {
 })
 
 test.serial('reject login with malformed Unicode credentials', async (t) => {
+  const replacementCharacter = '\u{FFFD}'
+  const unpairedHighSurrogate = '\u{D800}'
   const restore = mockedEnv({
-    ACKEE_USERNAME: '\u{FFFD}',
+    ACKEE_USERNAME: replacementCharacter,
     ACKEE_PASSWORD: '123456',
   })
 
@@ -134,7 +136,7 @@ test.serial('reject login with malformed Unicode credentials', async (t) => {
     `,
     variables: {
       input: {
-        username: '\u{D800}',
+        username: unpairedHighSurrogate,
         password: '123456',
       },
     },

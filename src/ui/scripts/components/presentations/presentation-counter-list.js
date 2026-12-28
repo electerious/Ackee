@@ -45,8 +45,7 @@ const PresentationCounterList = (props) => {
     const averageCharacterWidth = 9
     const formattedWidth = formattedLength * averageCharacterWidth
 
-    if (formattedWidth > maxWidth) return formattedWidth
-    return maxWidth
+    return Math.max(formattedWidth, maxWidth)
   }, 0)
 
   return h(

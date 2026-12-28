@@ -80,7 +80,7 @@
   },
   "devDependencies": {
     "@apollo/client": "^4.3.12",
-    "@electerious/eslint-config": "^6.0.1",
+    "@electerious/eslint-config": "^7.0.0",
     "@electerious/prettier-config": "^6.0.0",
     "ava": "^8.6.1",
     "classnames": "^2.5.1",

@@ -1,8 +1,7 @@
 export default (key, fallback) => {
   const get = () => {
     const value = localStorage.getItem(key)
-    if (value == null) return fallback
-    return JSON.parse(value)
+    return value == null ? fallback : JSON.parse(value)
   }
 
   const set = (state) => {

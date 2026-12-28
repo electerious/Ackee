@@ -6,8 +6,7 @@ import routes, { defaultRoute } from '../constants/routes.js'
 const parseLocation = ({ pathname }) => {
   const hasRoute = routes.some((route) => route.pattern.match(pathname) != null)
 
-  if (hasRoute === true) return pathname
-  return defaultRoute.pattern.stringify()
+  return hasRoute === true ? pathname : defaultRoute.pattern.stringify()
 }
 
 export default () => {
