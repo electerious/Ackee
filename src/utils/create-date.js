@@ -17,8 +17,8 @@ import serverTimeZone from './time-zone.js'
 const sanitizeTimeZone = (tz) => {
   if (tz == null) return serverTimeZone
   try {
-    new Intl.DateTimeFormat(undefined, { timeZone: tz })
-    return tz
+    // Older MongoDB timezone databases may not recognize the browser's alias.
+    return new Intl.DateTimeFormat(undefined, { timeZone: tz }).resolvedOptions().timeZone
   } catch {
     return serverTimeZone
   }
