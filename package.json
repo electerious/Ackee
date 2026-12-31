@@ -106,7 +106,7 @@
     "url-pattern": "^1.0.3"
   },
   "engines": {
-    "node": ">= 24"
+    "node": ">=24.15.0"
   },
   "authors": [
     "Tobias Reich <tobias@electerious.com>"
