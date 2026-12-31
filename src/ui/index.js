@@ -38,7 +38,7 @@ export const scripts = async () => {
 
 export const tracker = () => {
   const require = createRequire(import.meta.url)
-  const filePath = require.resolve('ackee-tracker')
+  const filePath = require.resolve('ackee-tracker/dist/ackee-tracker.min.js')
 
   return readFile(filePath, 'utf8')
 }
