@@ -9,8 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - Resolve the browser tracker bundle explicitly when building server assets
-- Updated the CI workflow to actions/checkout 7.0.1 and actions/setup-node 7.2.0
-- Updated dependencies, including major upgrades to Prettier Config 6 and ESLint Config 7
+- Updated the CI workflow to `actions/checkout` and `actions/setup-node`
+- Updated dependencies, including major upgrades to `@electerious/prettier-config` and `@electerious/eslint-config`
 - Test on Node.js 24.x and 26.x
 
 ### Security
@@ -22,7 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Updated dependencies, including major upgrades to Apollo Server 6, GraphQL.js 17, and Helmet 9
+- Updated dependencies, including major upgrades to `@apollo/server`, `graphql`, and `helmet`
 
 ## [3.7.2] - 2026-12-02
 
@@ -154,7 +154,7 @@ You will see a lower unique visitor count after updating. This release contains 
 ### Changed
 
 - Switch to official Node.js Docker image
-- Updated dependencies, including mongoose (thanks @suda, #291)
+- Updated dependencies, including `mongoose` (thanks @suda, #291)
 
 ## [3.1.1] - 2021-06-27
 
@@ -211,7 +211,7 @@ This release contains a refactored front-end that takes advantage of the GraphQL
 
 - Unknown sizes id when a size is zero (#217)
 - Prevent unknown id errors like in #217 for other record properties
-- Updated ackee-tracker which re-added `ignoreOwnVisits` for those using a wildcard `Access-Control-Allow-Origin` header
+- Updated `ackee-tracker` which re-added `ignoreOwnVisits` for those using a wildcard `Access-Control-Allow-Origin` header
 
 ## [3.0.2] - 2021-01-21
 
