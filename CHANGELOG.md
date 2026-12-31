@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Updated `ackee-tracker` to 6.1.0
 - Resolve the browser tracker bundle explicitly when building server assets
 - Updated the CI workflow to `actions/checkout` and `actions/setup-node`
 - Updated dependencies, including major upgrades to `@electerious/prettier-config` and `@electerious/eslint-config`
