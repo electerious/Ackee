@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Updated the CI workflow to actions/checkout 7.0.1 and actions/setup-node 7.2.0
 - Updated dependencies, including major upgrades to Prettier Config 6 and ESLint Config 7
 - Test on Node.js 24.15.0, the minimum version supported by the development tooling
 
