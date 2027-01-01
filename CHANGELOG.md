@@ -6,10 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Updated dependencies, including the Rosid JavaScript build handler to 3.0.0
-
 ### Changed
 
+- Updated dependencies, including the Rosid JavaScript build handler to 3.0.0
 - Require Node.js 24.15.0 or newer
 - Updated `ackee-tracker` to 6.1.0
 - Resolve the browser tracker bundle explicitly when building server assets
