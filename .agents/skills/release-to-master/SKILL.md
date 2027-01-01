@@ -1,9 +1,9 @@
 ---
-name: release-master
+name: release-to-master
 description: Releases a stable Ackee version from develop to master, publishes Docker images, and opens the manual GitHub release form. Use when asked to release Ackee master or ship a stable Ackee version.
 ---
 
-# Release Ackee master
+# Release Ackee to master
 
 Run from the root of the Ackee checkout when asked to perform a stable release. Run the steps in order. If a check or command fails, stop and report the failed step, any local release commits or tag, the Git push status, and which Docker tags were published. If a push result is uncertain, verify it before retrying.
 
