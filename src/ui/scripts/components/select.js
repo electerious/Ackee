@@ -30,7 +30,7 @@ Select.propTypes = {
   required: PropTypes.bool,
   disabled: PropTypes.bool,
   value: PropTypes.string,
-  onChange: PropTypes.func,
+  onChange: PropTypes.func.isRequired,
   items: PropTypes.arrayOf(
     PropTypes.shape({
       value: PropTypes.string.isRequired,

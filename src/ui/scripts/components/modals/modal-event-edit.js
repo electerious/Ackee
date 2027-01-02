@@ -3,6 +3,7 @@ import { createElement as h } from 'react'
 
 import * as events from '../../../../constants/events.js'
 
+import IdField from '../id-field.js'
 import Input from '../input.js'
 import Label from '../label.js'
 import Select from '../select.js'
@@ -47,7 +48,6 @@ const ModalEventEdit = (props) => {
 
   const titleId = shortId()
   const typeId = shortId()
-  const idId = shortId()
   const embedId = shortId()
 
   return h(
@@ -103,16 +103,7 @@ const ModalEventEdit = (props) => {
         onChange: onInputChange('type'),
       }),
 
-      h(Label, { htmlFor: idId }, 'Event id'),
-
-      h(Input, {
-        type: 'text',
-        id: idId,
-        readOnly: true,
-        placeholder: 'Event id',
-        value: props.id,
-        copyOnFocus: true,
-      }),
+      h(IdField, { label: 'Event id', value: props.id }),
 
       h(Label, { htmlFor: embedId }, 'Usage example'),
 

@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types'
 import { createElement as h } from 'react'
 
+import IdField from '../id-field.js'
 import Input from '../input.js'
 import Label from '../label.js'
 import Spacer from '../spacer.js'
@@ -41,7 +42,6 @@ const ModalDomainEdit = (props) => {
   }
 
   const titleId = shortId()
-  const idId = shortId()
   const embedId = shortId()
 
   const trackerUrl = globalThis.env.customTracker.url || '/tracker.js'
@@ -69,16 +69,7 @@ const ModalDomainEdit = (props) => {
         onChange: onInputChange('title'),
       }),
 
-      h(Label, { htmlFor: idId }, 'Domain id'),
-
-      h(Input, {
-        type: 'text',
-        id: idId,
-        readOnly: true,
-        placeholder: 'Domain id',
-        value: props.id,
-        copyOnFocus: true,
-      }),
+      h(IdField, { label: 'Domain id', value: props.id }),
 
       h(Label, { htmlFor: embedId }, 'Embed code'),
 
