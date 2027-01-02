@@ -3,11 +3,12 @@ import { createElement as h, useId } from 'react'
 
 import Input from '../input.js'
 import Label from '../label.js'
+import Select from '../select.js'
 import Spacer from '../spacer.js'
 
 import useDeleteToken from '../../api/hooks/tokens/use-delete-token.js'
 import useUpdateToken from '../../api/hooks/tokens/use-update-token.js'
-import { permissionLabels } from '../../constants/token-permissions.js'
+import { permissionOptions } from '../../constants/token-permissions.js'
 import useInputs from '../../hooks/use-inputs.js'
 import commonModalProps from '../../utils/common-modal-props.js'
 
@@ -39,6 +40,8 @@ const ModalTokenEdit = (props) => {
 
   const titleId = useId()
   const idId = useId()
+  const permissionId = useId()
+  const lastUsedId = useId()
   const lastUsed = props.lastUsed == null ? 'Never used' : new Date(props.lastUsed).toLocaleString()
 
   return h(
@@ -71,8 +74,22 @@ const ModalTokenEdit = (props) => {
         placeholder: 'Token ID',
         value: props.id,
       }),
-      h('p', {}, `Permission: ${permissionLabels[props.permission]}`),
-      h('p', {}, `Last used: ${lastUsed}`),
+      h(Label, { htmlFor: permissionId }, 'Permission'),
+      h(Select, {
+        id: permissionId,
+        disabled: true,
+        value: props.permission,
+        items: permissionOptions,
+      }),
+
+      h(Label, { htmlFor: lastUsedId }, 'Last used'),
+      h(Input, {
+        type: 'text',
+        id: lastUsedId,
+        disabled: true,
+        placeholder: 'Last used',
+        value: lastUsed,
+      }),
     ),
     h(
       'div',

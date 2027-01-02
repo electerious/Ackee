@@ -12,8 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Security
 
-- Store login session and token secrets as hashes, limit sign-out to the authenticated session, and show token secrets only when created.
-- Restrict token management to login sessions and offer read-only and read/write access for tokens.
+- Store login session and token secrets as hashes, limit sign-out to the authenticated session, and show token secrets only when created. Click the revealed secret to copy it.
+- Restrict token management to login sessions and offer read-only and read/write access for tokens. Settings show each token’s permission and last use.
 
 ## [3.8.0] - 2027-01-02
 

@@ -1,10 +1,7 @@
 import PropTypes from 'prop-types'
-import { createElement as h, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
-const copyInput = (event) => {
-  event.target.select()
-  document.execCommand('copy')
-}
+import renderCopyableField from './copyable-field.js'
 
 const Input = (props) => {
   const ref = useRef(null)
@@ -25,7 +22,7 @@ const Input = (props) => {
     password: 'current-password',
   }[props.type]
 
-  const input = h('input', {
+  return renderCopyableField('input', {
     ref,
     className: 'input',
     autoCapitalize: 'off',
@@ -39,20 +36,8 @@ const Input = (props) => {
     placeholder: props.placeholder,
     value: props.value,
     onChange: props.onChange,
-    onFocus: props.copyOnFocus === true ? copyInput : undefined,
+    copyOnFocus: props.copyOnFocus,
   })
-
-  if (props.copyOnFocus === true)
-    return h(
-      'div',
-      {
-        className: 'inputMessage',
-        title: 'Copied to clipboard',
-      },
-      input,
-    )
-
-  return input
 }
 
 Input.propTypes = {

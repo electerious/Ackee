@@ -1,13 +1,9 @@
 import PropTypes from 'prop-types'
-import { createElement as h } from 'react'
 
-const copyInput = (event) => {
-  event.target.select()
-  document.execCommand('copy')
-}
+import renderCopyableField from './copyable-field.js'
 
-const Textarea = (props) => {
-  const textarea = h('textarea', {
+const Textarea = (props) =>
+  renderCopyableField('textarea', {
     className: 'input',
     id: props.id,
     required: props.required,
@@ -17,21 +13,8 @@ const Textarea = (props) => {
     value: props.value,
     rows: props.rows,
     onChange: props.onChange,
-    onFocus: props.copyOnFocus === true ? copyInput : undefined,
+    copyOnFocus: props.copyOnFocus,
   })
-
-  if (props.copyOnFocus === true)
-    return h(
-      'div',
-      {
-        className: 'inputMessage',
-        title: 'Copied to clipboard',
-      },
-      textarea,
-    )
-
-  return textarea
-}
 
 Textarea.propTypes = {
   id: PropTypes.string,
