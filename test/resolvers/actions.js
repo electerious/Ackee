@@ -44,7 +44,7 @@ test.serial('create action', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.true(json.data.createAction.success)
   t.is(typeof json.data.createAction.payload.id, 'string')
@@ -100,7 +100,7 @@ test.serial('update action', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.true(json.data.updateAction.success)
 })
@@ -148,7 +148,7 @@ test.serial('ignore action creation when logged in', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id, {
+  const { json } = await api(base, body, t.context.session.id, {
     Cookie: 'ackee_ignore=1',
   })
 
@@ -176,7 +176,7 @@ test.serial('ignore action update when logged in', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id, {
+  const { json } = await api(base, body, t.context.session.id, {
     Cookie: 'ackee_ignore=1',
   })
 

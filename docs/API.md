@@ -19,13 +19,13 @@ Try the [🔮 live playground](https://demo.ackee.electerious.com/api) of the Ac
 
 Modifying domains or receiving aggregated data is only possible once you're authenticated. Only the creation of new data is possible without a token.
 
-### Creating a token
+### Creating a session
 
-The following mutation returns a new token `id` that should be used for authentication. This is what happens in the UI when you submit your username and password.
+The following mutation returns the login session credential in `payload.id`. This is what happens in the UI when you submit your username and password.
 
 ```graphql
-mutation createToken($input: CreateTokenInput!) {
-  createToken(input: $input) {
+mutation createSession($input: CreateSessionInput!) {
+  createSession(input: $input) {
     payload {
       id
     }
@@ -42,29 +42,37 @@ mutation createToken($input: CreateTokenInput!) {
 }
 ```
 
-The token is valid for one day and will be renewed on every request made with it. You can modify the TTL (time to live) in [the options](Options.md#ttl). [Create a permanent token](#creating-a-permanent-token) if you need a token that doesn't expire.
+By default, the session expires after one day of inactivity. Each authenticated request renews it. You can modify the TTL (time to live) in [the options](Options.md#ttl). [Create a token](#creating-a-token) if you need a token that doesn't expire.
 
-### Use a token
+### Use a session
 
-Protected queries and mutations need to include the `Authorization` HTTP header. Replace `tokenId` with the token `id` from the previous step.
+Protected queries and mutations need to include the `Authorization` HTTP header. Replace `sessionSecret` with `payload.id` from the previous step.
 
 ```json
 {
-  "Authorization": "Bearer tokenId"
+  "Authorization": "Bearer sessionSecret"
 }
 ```
 
-### Creating a permanent token
+To end your login session, pass the session credential as both the bearer credential and the `id` argument to `deleteSession`.
 
-Permanent tokens don't expire and are perfect for tools that run periodically in the background. In this case you want a token that is always valid so you don't have to enter your credentials over and over again.
+### Creating a token
 
-You can create permanent tokens in the settings of Ackee or via the API. Creating a permanent token requires a valid [Authorization header](#use-a-token). This means that you can only create permanent tokens with a valid (non-permanent) token.
+Tokens remain valid until revoked. Sign in to manage them in Settings or use a login session as the bearer credential for token management via the API.
+
+- `READ_ONLY` is the default and allows protected data and statistics queries.
+- `READ_WRITE` also allows creating, updating, and deleting domains and events.
+- Both permissions leave token management exclusive to login sessions. Public tracking operations remain available as before.
 
 ```graphql
-mutation createPermanentToken($input: CreatePermanentTokenInput!) {
-  createPermanentToken(input: $input) {
+mutation createToken($input: CreateTokenInput!) {
+  createToken(input: $input) {
+    secret
     payload {
       id
+      title
+      permission
+      lastUsed
     }
   }
 }
@@ -73,14 +81,15 @@ mutation createPermanentToken($input: CreatePermanentTokenInput!) {
 ```json
 {
   "input": {
-    "title": "iOS widget"
+    "title": "iOS widget",
+    "permission": "READ_ONLY"
   }
 }
 ```
 
-### Use a permanent token
+### Use a token
 
-Using a permanent token is the same as [using a (non-permanent) token](#use-a-token).
+Save the returned `secret`, which starts with `token_`, in your integration and send it as `Authorization: Bearer <secret>`. Ackee returns it only at creation. Use `payload.id` to look up, rename, or revoke the token. Use `token(id: ...)` to look up a token, `tokens` to list tokens, `updateToken` to rename a token, and `deleteToken` to revoke it. The lookup and list responses contain metadata, including `lastUsed` once the token has authenticated.
 
 ## Time Zone
 

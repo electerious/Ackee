@@ -3,8 +3,8 @@ import test from 'ava'
 import Action from '../../src/models/action.js'
 import Domain from '../../src/models/domain.js'
 import Event from '../../src/models/event.js'
-import PermanentToken from '../../src/models/permanent-token.js'
 import Record from '../../src/models/record.js'
+import Token from '../../src/models/token.js'
 
 const hasValidationError = async (Model, data, path) => {
   const error = await new Model(data).validate().catch((error_) => error_)
@@ -26,8 +26,8 @@ test('limits event title', async (t) => {
   t.true(await hasValidationError(Event, { title: 'x'.repeat(501), type: 'TOTAL_CHART' }, 'title'))
 })
 
-test('limits permanent token title', async (t) => {
-  t.true(await hasValidationError(PermanentToken, { title: 'x'.repeat(501) }, 'title'))
+test('limits token title', async (t) => {
+  t.true(await hasValidationError(Token, { title: 'x'.repeat(501) }, 'title'))
 })
 
 test('limits record fields', async (t) => {

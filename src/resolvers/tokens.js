@@ -1,60 +1,57 @@
-import crypto from 'node:crypto'
-
 import * as tokens from '../database/tokens.js'
-import config from '../utils/config.js'
-import { off as ignoreCookieOff, on as ignoreCookieOn } from '../utils/ignore-cookie.js'
+import blockDemoMode from '../middlewares/block-demo-mode.js'
+import { requireSession } from '../middlewares/require-auth.js'
 import KnownError from '../utils/known-error.js'
+import messages from '../utils/messages.js'
+import pipe from '../utils/pipe.js'
 
-// Compare via fixed-length digests so the comparison runs in constant time
-// and inputs of different lengths can't make timingSafeEqual throw
-const safeEqual = (a, b) => {
-  const hash = (value) =>
-    crypto
-      .createHash('sha256')
-      .update(Buffer.from(String(value), 'utf16le'))
-      .digest()
+const handleValidationError = (error) => {
+  if (error.name === 'ValidationError') {
+    throw new KnownError(messages(error.errors))
+  }
 
-  return crypto.timingSafeEqual(hash(a), hash(b))
+  throw error
 }
 
-const response = (entry) => ({
-  id: entry.id,
-  created: entry.created,
-  updated: entry.updated,
-})
-
 export default {
+  Query: {
+    token: pipe(requireSession, (parent, { id }) => {
+      return tokens.get(id)
+    }),
+    tokens: pipe(requireSession, () => {
+      return tokens.all()
+    }),
+  },
   Mutation: {
-    createToken: async (parent, { input }, { setCookies }) => {
-      const { username, password } = input
+    createToken: pipe(requireSession, blockDemoMode, async (parent, { input }, { setHeaders }) => {
+      const { token, secret } = await tokens.add(input).catch(handleValidationError)
 
-      if (config.username == null) throw new KnownError('Ackee username missing in environment')
-      if (config.password == null) throw new KnownError('Ackee password missing in environment')
-
-      const usernameMatches = safeEqual(username, config.username)
-      const passwordMatches = safeEqual(password, config.password)
-
-      if (!usernameMatches || !passwordMatches) throw new KnownError('Username or password incorrect')
-
-      const entry = await tokens.add()
-
-      // Set cookie to avoid reporting your own visits
-      setCookies.push(ignoreCookieOn)
+      setHeaders.push({ key: 'cache-control', value: 'no-store' })
 
       return {
+        payload: token,
+        secret,
         success: true,
-        payload: response(entry),
       }
-    },
-    deleteToken: async (parent, { id }, { setCookies }) => {
+    }),
+    updateToken: pipe(requireSession, blockDemoMode, async (parent, { id, input }) => {
+      const token = await tokens.update(id, input).catch(handleValidationError)
+
+      if (token == null) {
+        throw new KnownError('Unknown token')
+      }
+
+      return {
+        payload: token,
+        success: true,
+      }
+    }),
+    deleteToken: pipe(requireSession, blockDemoMode, async (parent, { id }) => {
       await tokens.del(id)
 
-      // Remove cookie to report your own visits, again
-      setCookies.push(ignoreCookieOff)
-
       return {
         success: true,
       }
-    },
+    }),
   },
 }

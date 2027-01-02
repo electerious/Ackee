@@ -8,8 +8,8 @@ import ModalDomainEdit from './modal-domain-edit.js'
 import ModalDurations from './modal-durations.js'
 import ModalEventAdd from './modal-event-add.js'
 import ModalEventEdit from './modal-event-edit.js'
-import ModalPermanentTokenAdd from './modal-permanent-token-add.js'
-import ModalPermanentTokenEdit from './modal-permanent-token-edit.js'
+import ModalTokenAdd from './modal-token-add.js'
+import ModalTokenEdit from './modal-token-edit.js'
 import ModalViews from './modal-views.js'
 import Modal from './modal.js'
 
@@ -20,8 +20,8 @@ const modalComponents = {
   [modals.MODALS_DOMAIN_EDIT]: ModalDomainEdit,
   [modals.MODALS_EVENT_ADD]: ModalEventAdd,
   [modals.MODALS_EVENT_EDIT]: ModalEventEdit,
-  [modals.MODALS_PERMANENT_TOKEN_ADD]: ModalPermanentTokenAdd,
-  [modals.MODALS_PERMANENT_TOKEN_EDIT]: ModalPermanentTokenEdit,
+  [modals.MODALS_TOKEN_ADD]: ModalTokenAdd,
+  [modals.MODALS_TOKEN_EDIT]: ModalTokenEdit,
 }
 
 const Modals = (props) => {

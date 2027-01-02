@@ -6,13 +6,13 @@ import domains from './domains.js'
 import eventStatistics from './event-statistics.js'
 import events from './events.js'
 import facts from './facts.js'
-import permanentTokens from './permanent-tokens.js'
 import records from './records.js'
+import sessions from './sessions.js'
 import tokens from './tokens.js'
 
 export default mergeResolvers([
+  sessions,
   tokens,
-  permanentTokens,
   records,
   domains,
   events,

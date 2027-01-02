@@ -1,28 +1,106 @@
 ### createToken
 
+# @prompt accessToken
+
 POST http://localhost:3000/api
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 X-REQUEST-TYPE: GraphQL
 
 mutation createToken($input: CreateTokenInput!) {
   createToken(input: $input) {
     success
+    secret
     payload {
       id
+      title
+      permission
+      lastUsed
     }
   }
 }
 
 {
   "input": {
-    "username": "",
-    "password": ""
+    "title": "Example Token",
+    "permission": "READ_ONLY"
   }
+}
+
+### updateToken
+
+# @prompt accessToken
+# @prompt tokenId
+
+POST http://localhost:3000/api
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+X-REQUEST-TYPE: GraphQL
+
+mutation updateToken($id: ID!, $input: UpdateTokenInput!) {
+  updateToken(id: $id, input: $input) {
+    success
+    payload {
+      id
+      title
+      permission
+      lastUsed
+    }
+  }
+}
+
+{
+  "id": "{{tokenId}}",
+  "input": {
+    "title": "Updated Token"
+  }
+}
+
+### fetchTokens
+
+# @prompt accessToken
+
+POST http://localhost:3000/api
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+X-REQUEST-TYPE: GraphQL
+
+query fetchTokens {
+  tokens {
+    id
+    title
+    permission
+    lastUsed
+  }
+}
+
+### fetchToken
+
+# @prompt accessToken
+# @prompt tokenId
+
+POST http://localhost:3000/api
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+X-REQUEST-TYPE: GraphQL
+
+query fetchToken($id: ID!) {
+  token(id: $id) {
+    id
+    title
+    permission
+    lastUsed
+  }
+}
+
+{
+  "id": "{{tokenId}}"
 }
 
 ### deleteToken
 
 # @prompt accessToken
+# @prompt tokenId
 
 POST http://localhost:3000/api
 Content-Type: application/json
@@ -36,5 +114,5 @@ mutation deleteToken($id: ID!) {
 }
 
 {
-  "id": "{{accessToken}}"
+  "id": "{{tokenId}}"
 }

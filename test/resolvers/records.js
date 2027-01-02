@@ -36,7 +36,7 @@ test.serial('create record', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.true(json.data.createRecord.success)
   t.is(typeof json.data.createRecord.payload.id, 'string')
@@ -59,7 +59,7 @@ test.serial('update record', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.true(json.data.updateRecord.success)
 })
@@ -82,7 +82,7 @@ test.serial('ignore record creation when logged in', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id, {
+  const { json } = await api(base, body, t.context.session.id, {
     Cookie: 'ackee_ignore=1',
   })
 
@@ -107,7 +107,7 @@ test.serial('ignore record update when logged in', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id, {
+  const { json } = await api(base, body, t.context.session.id, {
     Cookie: 'ackee_ignore=1',
   })
 
@@ -134,7 +134,7 @@ test.serial('reject record with invalid siteLocation', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.is(json.data, undefined)
   t.truthy(json.errors)
@@ -163,7 +163,7 @@ test.serial('reject record with invalid siteReferrer', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.is(json.data, undefined)
   t.truthy(json.errors)

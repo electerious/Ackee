@@ -1,7 +1,7 @@
 import { HeaderMap } from '@apollo/server'
 
 import config from './utils/config.js'
-import connect from './utils/connect.js'
+import { connectForServer } from './utils/connect.js'
 import createApolloServer from './utils/create-apollo-server.js'
 import { createServerlessContext } from './utils/create-context.js'
 import findMatchingOrigin from './utils/find-matching-origin.js'
@@ -11,7 +11,7 @@ if (config.dbUrl == null) {
   throw new Error('MongoDB connection URI missing in environment')
 }
 
-connect(config.dbUrl)
+await connectForServer(config.dbUrl)
 
 const apolloServer = createApolloServer()
 await apolloServer.start()

@@ -4,16 +4,18 @@ import { Fragment, createElement as h } from 'react'
 import { homepage, version } from '../../../../../package.json'
 import useDomains from '../../api/hooks/domains/use-domains.js'
 import useEvents from '../../api/hooks/events/use-events.js'
-import usePermanentTokens from '../../api/hooks/permanent-tokens/use-permanent-tokens.js'
-import useDeleteToken from '../../api/hooks/tokens/use-delete-token.js'
+import useDeleteSession from '../../api/hooks/sessions/use-delete-session.js'
+import useTokens from '../../api/hooks/tokens/use-tokens.js'
 import {
   MODALS_DOMAIN_ADD,
   MODALS_DOMAIN_EDIT,
   MODALS_EVENT_ADD,
   MODALS_EVENT_EDIT,
-  MODALS_PERMANENT_TOKEN_ADD,
-  MODALS_PERMANENT_TOKEN_EDIT,
+  MODALS_TOKEN_ADD,
+  MODALS_TOKEN_EDIT,
 } from '../../constants/modals.js'
+
+import { permissionLabels } from '../../constants/token-permissions.js'
 
 import CardSetting from '../cards/card-setting.js'
 import Line from '../line.js'
@@ -25,28 +27,28 @@ const LoadingMessage = (props) => {
 }
 
 const RouteSettings = (props) => {
-  const deleteToken = useDeleteToken()
+  const deleteSession = useDeleteSession()
 
   const domains = useDomains()
   const events = useEvents()
-  const permanentTokens = usePermanentTokens()
+  const tokens = useTokens()
 
   const onSignOut = async () => {
-    await deleteToken.mutate({
+    await deleteSession.mutate({
       variables: {
-        id: props.token,
+        id: props.sessionSecret,
       },
     })
     props.reset()
   }
 
-  const createItems = (items, editFn, createFn, createLabel) => [
+  const createItems = (items, editFn, createFn, createLabel, detail = (item) => item.id) => [
     ...items.flatMap((item) => [
       h(
         LinkItem,
         {
           type: 'button',
-          text: item.id,
+          text: detail(item),
           onClick: () => editFn(item),
         },
         item.title,
@@ -60,20 +62,21 @@ const RouteSettings = (props) => {
   const showDomainEditModal = (domain) => props.addModal(MODALS_DOMAIN_EDIT, domain)
   const showEventAddModal = () => props.addModal(MODALS_EVENT_ADD)
   const showEventEditModal = (event) => props.addModal(MODALS_EVENT_EDIT, event)
-  const showPermanentTokenAddModal = () => props.addModal(MODALS_PERMANENT_TOKEN_ADD)
-  const showPermanentTokenEditModal = (permanentToken) => props.addModal(MODALS_PERMANENT_TOKEN_EDIT, permanentToken)
+  const showTokenAddModal = () => props.addModal(MODALS_TOKEN_ADD)
+  const showTokenEditModal = (token) => props.addModal(MODALS_TOKEN_EDIT, token)
 
   const domainsLoading = h(LoadingMessage, { label: 'domains' })
   const eventsLoading = h(LoadingMessage, { label: 'events' })
-  const permanentTokensLoading = h(LoadingMessage, { label: 'permanent tokens' })
+  const tokensLoading = h(LoadingMessage, { label: 'tokens' })
 
   const domainsItems = createItems(domains.value, showDomainEditModal, showDomainAddModal, 'New domain')
   const eventsItems = createItems(events.value, showEventEditModal, showEventAddModal, 'New event')
-  const permanentTokensItems = createItems(
-    permanentTokens.value,
-    showPermanentTokenEditModal,
-    showPermanentTokenAddModal,
-    'New permanent token',
+  const tokensItems = createItems(
+    tokens.value,
+    showTokenEditModal,
+    showTokenAddModal,
+    'New token',
+    (token) => permissionLabels[token.permission],
   )
 
   return h(
@@ -109,9 +112,9 @@ const RouteSettings = (props) => {
     h(
       CardSetting,
       {
-        headline: 'Permanent Tokens',
+        headline: 'Tokens',
       },
-      ...(permanentTokens.status.isInitializing === true ? [permanentTokensLoading] : permanentTokensItems),
+      ...(tokens.status.isInitializing === true ? [tokensLoading] : tokensItems),
     ),
 
     h(
@@ -162,7 +165,7 @@ const RouteSettings = (props) => {
 
 RouteSettings.propTypes = {
   reset: PropTypes.func.isRequired,
-  token: PropTypes.string.isRequired,
+  sessionSecret: PropTypes.string.isRequired,
   addModal: PropTypes.func.isRequired,
 }
 

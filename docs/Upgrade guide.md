@@ -1,5 +1,16 @@
 # Upgrade guide
 
+## Upgrading to the new token system
+
+This upgrade ends all current login sessions and removes existing integration tokens. At startup, Ackee deletes the legacy login records from `tokens`, reuses that collection for integration tokens, and drops the former `permanenttokens` collection. The MongoDB user needs permission to delete those records and drop the former collection. Domains, events, and collected analytics data are retained.
+
+1. If your deployment runs multiple Ackee instances against one database, stop all old instances before starting the new version.
+2. Sign in again with your usual Ackee credentials.
+3. In **Settings → Tokens**, create a token for each integration. Choose **Read only** for integrations that read analytics or configuration. **Read and write** also allows creating, updating, and deleting domains and events.
+4. Copy each token secret while Ackee displays it and replace the old bearer credential in the corresponding integration. If you create tokens via GraphQL, use the new [creation response](API.md#creating-a-token).
+
+GraphQL clients must send a username and password to `createSession` to sign in and use `deleteSession` to sign out. The integration token API uses `createToken`, `updateToken`, and `deleteToken` mutations, plus `token` and `tokens` queries. In particular, `createToken` now creates an integration token and requires a login session.
+
 ## Upgrading from version 2 to 3
 
 ### `Access-Control-Allow-Origin: "*"` not recommended

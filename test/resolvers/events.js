@@ -42,7 +42,7 @@ test.serial('create event', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.true(json.data.createEvent.success)
   t.is(typeof json.data.createEvent.payload.id, 'string')
@@ -76,7 +76,7 @@ test.serial('update event', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.true(json.data.updateEvent.success)
   t.is(json.data.updateEvent.payload.id, validEvent.id)
@@ -100,7 +100,7 @@ test.serial('fetch events', async (t) => {
     `,
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   const events = json.data.events
   const event = events.find((event) => event.id === validEvent.id)
@@ -125,7 +125,7 @@ test.serial('fetch event', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.is(json.data.event.id, validEvent.id)
   t.is(json.data.event.title, validEvent.title)
@@ -146,7 +146,7 @@ test.serial('delete event', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.true(json.data.deleteEvent.success)
 })

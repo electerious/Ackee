@@ -1,8 +1,10 @@
 import { gql } from '@apollo/client'
 
 export default gql`
-  fragment permanentTokenFields on PermanentToken {
+  fragment tokenFields on Token {
     id
     title
+    permission
+    lastUsed
   }
 `

@@ -1,16 +1,19 @@
 import { MongoMemoryServer } from 'mongodb-memory-server'
 import mongoose from 'mongoose'
 
+import * as sessions from '../../src/database/sessions.js'
+import * as tokens from '../../src/database/tokens.js'
 import Action from '../../src/models/action.js'
 import Domain from '../../src/models/domain.js'
 import Event from '../../src/models/event.js'
-import PermanentToken from '../../src/models/permanent-token.js'
 import Record from '../../src/models/record.js'
+import Session from '../../src/models/session.js'
 import Token from '../../src/models/token.js'
 import connect from '../../src/utils/connect.js'
 import createArray from '../../src/utils/create-array.js'
 import { job as saltJob } from '../../src/utils/salt.js'
 import { day, minute } from '../../src/utils/times.js'
+import { hashSecret } from '../../src/utils/token-secret.js'
 
 const mongoDb = MongoMemoryServer.create()
 
@@ -21,8 +24,10 @@ export const connectToDatabase = async () => {
 
 export const fillDatabase = async (t) => {
   // Saves to context so tests can access ids
-  t.context.token = await Token.create({})
-  t.context.permanentToken = await PermanentToken.create({ title: 'Example' })
+  t.context.session = await sessions.add()
+  const { token, secret } = await tokens.add({ title: 'Example' })
+  t.context.token = token
+  t.context.tokenSecret = secret
   t.context.domain = await Domain.create({ title: 'Example' })
   t.context.event = await Event.create({ title: 'Example', type: 'TOTAL_CHART' })
 
@@ -64,9 +69,9 @@ export const fillDatabase = async (t) => {
 }
 
 export const cleanupDatabase = async (t) => {
-  await Token.findOneAndDelete({
-    id: t.context.token.id,
-  })
+  const hash = hashSecret(t.context.session.id)
+  await Session.deleteOne({ hash })
+  await Token.deleteOne({ id: t.context.token.id })
   await Domain.findOneAndDelete({
     id: t.context.domain.id,
   })

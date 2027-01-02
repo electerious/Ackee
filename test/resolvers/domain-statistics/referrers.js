@@ -17,7 +17,7 @@ const macro = async (t, variables, assertions) => {
 
   const statistics = await getStats({
     base,
-    token: t.context.token.id,
+    sessionSecret: t.context.session.id,
     domainId: t.context.domain.id,
     fragment: `
 			referrers(sorting: ${variables.sorting}, type: ${variables.type}, range: ${variables.range}${limit}) {

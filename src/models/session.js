@@ -1,17 +1,10 @@
 import mongoose from 'mongoose'
-import { randomUUID as uuid } from 'node:crypto'
 
 const schema = new mongoose.Schema({
-  id: {
+  hash: {
     type: String,
     required: true,
     unique: true,
-    default: uuid,
-  },
-  title: {
-    type: String,
-    required: true,
-    maxlength: 500,
   },
   created: {
     type: Date,
@@ -25,4 +18,4 @@ const schema = new mongoose.Schema({
   },
 })
 
-export default mongoose.model('PermanentToken', schema)
+export default mongoose.model('Session', schema)

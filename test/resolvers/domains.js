@@ -38,7 +38,7 @@ test.serial('create domain', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.true(json.data.createDomain.success)
   t.is(typeof json.data.createDomain.payload.id, 'string')
@@ -69,7 +69,7 @@ test.serial('update domain', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.true(json.data.updateDomain.success)
   t.is(json.data.updateDomain.payload.id, validDomain.id)
@@ -91,7 +91,7 @@ test.serial('fetch domains', async (t) => {
     `,
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   const domains = json.data.domains
   const domain = domains.find((domain) => domain.id === validDomain.id)
@@ -114,7 +114,7 @@ test.serial('fetch domain', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.is(json.data.domain.id, validDomain.id)
   t.is(json.data.domain.title, validDomain.title)
@@ -134,7 +134,7 @@ test.serial('delete domain', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
 
   t.true(json.data.deleteDomain.success)
 })

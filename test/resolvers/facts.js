@@ -40,7 +40,7 @@ test('fetch facts', async (t) => {
     },
   }
 
-  const { json } = await api(base, body, t.context.token.id)
+  const { json } = await api(base, body, t.context.session.id)
   const facts = json.data.domain.facts
 
   t.is(typeof facts.id, 'string')

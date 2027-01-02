@@ -1,7 +1,7 @@
 import * as domains from '../database/domains.js'
 import * as records from '../database/records.js'
 import blockDemoMode from '../middlewares/block-demo-mode.js'
-import requireAuth from '../middlewares/require-auth.js'
+import requireAuth, { requireWrite } from '../middlewares/require-auth.js'
 import KnownError from '../utils/known-error.js'
 import messages from '../utils/messages.js'
 import pipe from '../utils/pipe.js'
@@ -20,7 +20,7 @@ export default {
     }),
   },
   Mutation: {
-    createDomain: pipe(requireAuth, blockDemoMode, async (parent, { input }) => {
+    createDomain: pipe(requireWrite, blockDemoMode, async (parent, { input }) => {
       let entry
 
       try {
@@ -38,7 +38,7 @@ export default {
         success: true,
       }
     }),
-    updateDomain: pipe(requireAuth, blockDemoMode, async (parent, { id, input }) => {
+    updateDomain: pipe(requireWrite, blockDemoMode, async (parent, { id, input }) => {
       let entry
 
       try {
@@ -60,7 +60,7 @@ export default {
         success: true,
       }
     }),
-    deleteDomain: pipe(requireAuth, blockDemoMode, async (parent, { id }) => {
+    deleteDomain: pipe(requireWrite, blockDemoMode, async (parent, { id }) => {
       await records.del(id)
       await domains.del(id)
 

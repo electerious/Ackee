@@ -1,0 +1,40 @@
+### createSession
+
+POST http://localhost:3000/api
+Content-Type: application/json
+X-REQUEST-TYPE: GraphQL
+
+mutation createSession($input: CreateSessionInput!) {
+  createSession(input: $input) {
+    success
+    payload {
+      id
+    }
+  }
+}
+
+{
+  "input": {
+    "username": "",
+    "password": ""
+  }
+}
+
+### deleteSession
+
+# @prompt accessToken
+
+POST http://localhost:3000/api
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+X-REQUEST-TYPE: GraphQL
+
+mutation deleteSession($id: ID!) {
+  deleteSession(id: $id) {
+    success
+  }
+}
+
+{
+  "id": "{{accessToken}}"
+}

@@ -40,33 +40,32 @@ const Tooltip = (props) => {
     'button',
     {
       ref,
-      type: 'button',
-      className: 'link tooltip',
-      onClick: toggle,
+      'type': 'button',
+      'className': 'link tooltip',
+      'onClick': toggle,
+      'aria-label': props.label,
+      'aria-expanded': active,
     },
     h(IconQuestionMark, {
       className: 'tooltip__icon',
     }),
     active === true &&
-      h(
-        Context,
-        {
-          targetRef: ref,
-          fixed: true,
-          x: calculateX,
-          y: calculateY,
-          tooltip: true,
-          items,
-          onItemClick: close,
-          onAwayClick: close,
-        },
-        props.children,
-      ),
+      h(Context, {
+        targetRef: ref,
+        fixed: true,
+        x: calculateX,
+        y: calculateY,
+        tooltip: true,
+        items,
+        onItemClick: close,
+        onAwayClick: close,
+      }),
   )
 }
 
 Tooltip.propTypes = {
   children: PropTypes.node.isRequired,
+  label: PropTypes.string,
 }
 
 export default Tooltip

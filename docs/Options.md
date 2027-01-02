@@ -76,7 +76,7 @@ NODE_ENV=development
 
 ## Demo mode
 
-Set to `true` to enable demo mode. In demo mode, mutations that change domains, events, or permanent tokens are blocked, and Apollo Sandbox is enabled. Visitor tracking and login/logout remain available.
+Set to `true` to enable demo mode. In demo mode, mutations that change domains, events, or tokens are blocked, and Apollo Sandbox is enabled. Visitor tracking and login/logout remain available.
 
 ```
 ACKEE_DEMO=true

@@ -1,6 +1,6 @@
 import server from './server.js'
 import config from './utils/config.js'
-import connect from './utils/connect.js'
+import { connectForServer } from './utils/connect.js'
 import signale from './utils/signale.js'
 import stripUrlAuth from './utils/strip-url-auth.js'
 
@@ -14,7 +14,7 @@ server.on('error', (error) => signale.fatal(error))
 
 signale.await(`Connecting to ${stripUrlAuth(config.dbUrl)}`)
 
-connect(config.dbUrl)
+connectForServer(config.dbUrl)
   .then(() => {
     signale.success(`Connected to ${stripUrlAuth(config.dbUrl)}`)
     signale.start(`Starting the server`)

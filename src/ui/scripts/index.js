@@ -12,7 +12,7 @@ import useFilters from './hooks/use-filters.js'
 import useModals from './hooks/use-modals.js'
 import useRouter from './hooks/use-router.js'
 import useScrollReset from './hooks/use-scroll-reset.js'
-import useToken from './hooks/use-token.js'
+import useSession from './hooks/use-session.js'
 
 import ErrorBoundary from './components/error-boundary.js'
 import Main from './components/main.js'
@@ -34,13 +34,13 @@ const App = () => {
 
   const loading = useLoading()
   const router = useRouter()
-  const token = useToken()
+  const session = useSession()
   const modals = useModals()
   const filters = useFilters()
 
   const reset = useCallback(() => {
     // Reset everything that has a local or saved state
-    token.resetToken()
+    session.resetSession()
     modals.resetModals()
     filters.resetFilters()
 
@@ -49,7 +49,7 @@ const App = () => {
 
     // Reset the main component and the states it contains
     setKey(Date.now())
-  }, [token.resetToken, modals.resetModals, filters.resetFilters, client.resetStore, setKey])
+  }, [session.resetSession, modals.resetModals, filters.resetFilters, client.resetStore, setKey])
 
   useCustomScrollbar()
   useScrollReset(router.route)
@@ -66,7 +66,7 @@ const App = () => {
         useErrors,
         loading,
         ...router,
-        ...token,
+        ...session,
         ...modals,
         ...filters,
       }),

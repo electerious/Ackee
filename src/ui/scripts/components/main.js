@@ -9,12 +9,12 @@ import OverlayLogin from './overlays/overlay-login.js'
 
 const Main = (props) => {
   const errors = props.useErrors()
-  const authenticated = useAuthenticated(props.token, errors, props.reset)
+  const authenticated = useAuthenticated(props.sessionSecret, errors, props.reset)
 
   const requiresLogin = authenticated === false
   if (requiresLogin)
     return h(OverlayLogin, {
-      setToken: props.setToken,
+      setSessionSecret: props.setSessionSecret,
     })
 
   const hasErrors = errors.length > 0

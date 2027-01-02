@@ -1,19 +1,19 @@
 import PropTypes from 'prop-types'
-import { createElement as h } from 'react'
+import { createElement as h, useId } from 'react'
 
 import Input from '../input.js'
 import Label from '../label.js'
 import Spacer from '../spacer.js'
 
-import useDeletePermanentToken from '../../api/hooks/permanent-tokens/use-delete-permanent-token.js'
-import useUpdatePermanentToken from '../../api/hooks/permanent-tokens/use-update-permanent-token.js'
+import useDeleteToken from '../../api/hooks/tokens/use-delete-token.js'
+import useUpdateToken from '../../api/hooks/tokens/use-update-token.js'
+import { permissionLabels } from '../../constants/token-permissions.js'
 import useInputs from '../../hooks/use-inputs.js'
 import commonModalProps from '../../utils/common-modal-props.js'
-import shortId from '../../utils/short-id.js'
 
-const ModalPermanentTokenEdit = (props) => {
-  const updatePermanentToken = useUpdatePermanentToken(props.id)
-  const deletePermanentToken = useDeletePermanentToken(props.id)
+const ModalTokenEdit = (props) => {
+  const updateToken = useUpdateToken(props.id)
+  const deleteToken = useDeleteToken(props.id)
 
   const [inputs, onInputChange] = useInputs({
     title: props.title,
@@ -21,28 +21,25 @@ const ModalPermanentTokenEdit = (props) => {
 
   const onSubmit = (event) => {
     event.preventDefault()
-    updatePermanentToken.mutate({
-      variables: {
-        input: inputs,
-      },
-    })
+    updateToken(inputs)
     props.closeModal()
   }
 
   const onDelete = (event) => {
     event.preventDefault()
 
-    const c = confirm(
-      `Are you sure you want to delete the permanent token "${props.title}"? This action cannot be undone.`,
+    const confirmed = confirm(
+      `Are you sure you want to delete the token "${props.title}"? This action cannot be undone.`,
     )
-    if (c === false) return
+    if (!confirmed) return
 
-    deletePermanentToken.mutate()
+    deleteToken()
     props.closeModal()
   }
 
-  const titleId = shortId()
-  const idId = shortId()
+  const titleId = useId()
+  const idId = useId()
+  const lastUsed = props.lastUsed == null ? 'Never used' : new Date(props.lastUsed).toLocaleString()
 
   return h(
     'form',
@@ -53,28 +50,29 @@ const ModalPermanentTokenEdit = (props) => {
 
       h(Spacer, { size: 0.5 }),
 
-      h(Label, { htmlFor: titleId }, 'Permanent token title'),
+      h(Label, { htmlFor: titleId }, 'Token title'),
 
       h(Input, {
         type: 'text',
         id: titleId,
         required: true,
         focused: true,
-        placeholder: 'Permanent token title',
+        placeholder: 'Token title',
         value: inputs.title,
         onChange: onInputChange('title'),
       }),
 
-      h(Label, { htmlFor: idId }, 'Permanent token id'),
+      h(Label, { htmlFor: idId }, 'Token ID'),
 
       h(Input, {
         type: 'text',
         id: idId,
         readOnly: true,
-        placeholder: 'Permanent token id',
+        placeholder: 'Token ID',
         value: props.id,
-        copyOnFocus: true,
       }),
+      h('p', {}, `Permission: ${permissionLabels[props.permission]}`),
+      h('p', {}, `Last used: ${lastUsed}`),
     ),
     h(
       'div',
@@ -91,7 +89,7 @@ const ModalPermanentTokenEdit = (props) => {
       ),
 
       h('div', {
-        className: 'card__separator ',
+        className: 'card__separator',
       }),
 
       h(
@@ -105,7 +103,7 @@ const ModalPermanentTokenEdit = (props) => {
       ),
 
       h('div', {
-        className: 'card__separator ',
+        className: 'card__separator',
       }),
 
       h(
@@ -119,10 +117,12 @@ const ModalPermanentTokenEdit = (props) => {
   )
 }
 
-ModalPermanentTokenEdit.propTypes = {
+ModalTokenEdit.propTypes = {
   ...commonModalProps,
   id: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
+  permission: PropTypes.string.isRequired,
+  lastUsed: PropTypes.string,
 }
 
-export default ModalPermanentTokenEdit
+export default ModalTokenEdit

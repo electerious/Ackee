@@ -7,11 +7,11 @@ import eventStatistics from './event-statistics.js'
 import events from './events.js'
 import facts from './facts.js'
 import miscellaneous from './miscellaneous.js'
-import permanentTokens from './permanent-tokens.js'
 import records from './records.js'
+import sessions from './sessions.js'
 import tokens from './tokens.js'
 
 export default mergeTypeDefs(
-  [tokens, permanentTokens, records, domains, events, actions, facts, miscellaneous, domainStatistics, eventStatistics],
+  [sessions, tokens, records, domains, events, actions, facts, miscellaneous, domainStatistics, eventStatistics],
   { all: true },
 )

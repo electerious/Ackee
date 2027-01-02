@@ -17,7 +17,7 @@ const macro = async (t, variables, assertions) => {
 
   const statistics = await getStats({
     base,
-    token: t.context.token.id,
+    sessionSecret: t.context.session.id,
     eventId: t.context.event.id,
     fragment: `
 			chart(type: ${variables.type}, interval: ${variables.interval}${limit}) {

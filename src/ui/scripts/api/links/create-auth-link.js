@@ -1,15 +1,15 @@
 import { SetContextLink } from '@apollo/client/link/context'
 
-import { get as getToken } from '../../hooks/use-token.js'
+import { getSessionSecret } from '../../hooks/use-session.js'
 
 export default () => {
   return new SetContextLink((previousContext) => {
-    const token = getToken()
+    const sessionSecret = getSessionSecret()
 
     return {
       headers: {
         ...previousContext.headers,
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${sessionSecret}`,
       },
     }
   })

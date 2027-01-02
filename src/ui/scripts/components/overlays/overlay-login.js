@@ -10,14 +10,14 @@ import Spacer from '../spacer.js'
 import Spinner from '../spinner.js'
 import Text from '../text.js'
 
-import useCreateToken from '../../api/hooks/tokens/use-create-token.js'
+import useCreateSession from '../../api/hooks/sessions/use-create-session.js'
 import useInputs from '../../hooks/use-inputs.js'
 
 const OverlayLogin = (props) => {
-  const createToken = useCreateToken()
+  const createSession = useCreateSession()
 
-  const hasError = createToken.error != null
-  const loading = createToken.loading === true
+  const hasError = createSession.error != null
+  const loading = createSession.loading === true
 
   const [inputs, onInputChange] = useInputs({
     username: globalThis.env.isDemoMode === true ? 'admin' : '',
@@ -26,12 +26,12 @@ const OverlayLogin = (props) => {
 
   const onSubmit = async (event) => {
     event.preventDefault()
-    const { data } = await createToken.mutate({
+    const { data } = await createSession.mutate({
       variables: {
         input: inputs,
       },
     })
-    props.setToken(data.createToken.payload.id)
+    props.setSessionSecret(data.createSession.payload.id)
   }
 
   return h(
@@ -60,7 +60,7 @@ const OverlayLogin = (props) => {
 
       h(Spacer, { size: 2.5 }),
 
-      hasError && h(Message, { status: 'error' }, createToken.error.message),
+      hasError && h(Message, { status: 'error' }, createSession.error.message),
 
       h(Input, {
         type: 'username',
@@ -114,7 +114,7 @@ const OverlayLogin = (props) => {
 }
 
 OverlayLogin.propTypes = {
-  setToken: PropTypes.func.isRequired,
+  setSessionSecret: PropTypes.func.isRequired,
 }
 
 export default OverlayLogin

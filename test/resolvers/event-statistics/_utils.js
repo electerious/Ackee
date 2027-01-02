@@ -1,7 +1,7 @@
 import { api } from '../../_utils.js'
 import { gql } from '../_utils.js'
 
-export const getStats = async ({ base, token, eventId, fragment }) => {
+export const getStats = async ({ base, sessionSecret, eventId, fragment }) => {
   const body = {
     query: gql`
       query fetchStatistics($id: ID!) {
@@ -18,7 +18,7 @@ export const getStats = async ({ base, token, eventId, fragment }) => {
     },
   }
 
-  const { json } = await api(base, body, token)
+  const { json } = await api(base, body, sessionSecret)
 
   if (json.errors != null) {
     throw new Error(json.errors[0].message)

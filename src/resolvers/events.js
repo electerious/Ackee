@@ -1,7 +1,7 @@
 import * as actions from '../database/actions.js'
 import * as events from '../database/events.js'
 import blockDemoMode from '../middlewares/block-demo-mode.js'
-import requireAuth from '../middlewares/require-auth.js'
+import requireAuth, { requireWrite } from '../middlewares/require-auth.js'
 import KnownError from '../utils/known-error.js'
 import messages from '../utils/messages.js'
 import pipe from '../utils/pipe.js'
@@ -19,7 +19,7 @@ export default {
     }),
   },
   Mutation: {
-    createEvent: pipe(requireAuth, blockDemoMode, async (parent, { input }) => {
+    createEvent: pipe(requireWrite, blockDemoMode, async (parent, { input }) => {
       let entry
 
       try {
@@ -37,7 +37,7 @@ export default {
         success: true,
       }
     }),
-    updateEvent: pipe(requireAuth, blockDemoMode, async (parent, { id, input }) => {
+    updateEvent: pipe(requireWrite, blockDemoMode, async (parent, { id, input }) => {
       let entry
 
       try {
@@ -59,7 +59,7 @@ export default {
         success: true,
       }
     }),
-    deleteEvent: pipe(requireAuth, blockDemoMode, async (parent, { id }) => {
+    deleteEvent: pipe(requireWrite, blockDemoMode, async (parent, { id }) => {
       await actions.del(id)
       await events.del(id)
 
