@@ -19,7 +19,7 @@ Run from the root of the Ackee checkout when asked to perform a stable release. 
 
 ## Changelog
 
-1. [ ] Replace only the `## [Unreleased]` heading in `CHANGELOG.md` with `## [<version>] - <YYYY-MM-DD>`, using the current date in the user's timezone. Preserve the entries and the rest of the file. Verify that only the heading changed and that `CHANGELOG.md` is the only changed file.
+1. [ ] In `CHANGELOG.md`, replace `## [Unreleased]` with `## [<version>] - <YYYY-MM-DD>`, using the current date in the user's timezone. Insert a fresh, empty `## [Unreleased]` heading above the dated heading, separated by a blank line. Preserve the entries and the rest of the file. Verify that the diff only adds the dated heading and its separating blank line and that `CHANGELOG.md` is the only changed file.
 2. [ ] Stage only `CHANGELOG.md`, verify the staged diff, and commit as `Update changelog for version <version>`. Record the commit hash, confirm that it contains only `CHANGELOG.md`, and require a clean working tree.
 
 ## Merge and push
